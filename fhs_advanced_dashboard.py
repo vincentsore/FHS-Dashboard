@@ -60,7 +60,7 @@ st.sidebar.success(f"Dataset loaded: {df.shape[0]:,} records")
 # Convert numeric columns where possible
 for col in df.columns:
     if col not in ["randid"]:
-        df[col] = pd.to_numeric(df[col], errors="ignore")
+        df[col] = pd.to_numeric(df[col], errors="coerce")
 
 # Helper function
 def available(col):
