@@ -23,31 +23,29 @@ st.caption("Exploratory analysis of cardiovascular risk factors and health outco
 # 2. LOAD DATA
 # --------------------------------------------------
 
+
+import streamlit as st
+import pandas as pd
+from pathlib import Path
+
+# Automatically locate the dataset
+DATA_PATH = Path(__file__).parent / "fhs_full.csv"
+
 @st.cache_data
-def load_data(file):
-    return pd.read_csv(file)
+def load_data():
+    return pd.read_csv(DATA_PATH)
 
-uploaded_file = st.sidebar.file_uploader(
-    "Upload FHS dataset (CSV)",
-    type=["csv"]
-)
-
-if uploaded_file is not None:
-    df = load_data(uploaded_file)
+# Load dataset automatically
+if DATA_PATH.exists():
+    df = load_data()
+    st.success(f"Dataset loaded: {len(df):,} records")
 else:
-    possible_paths = [
-        Path("data/fhs_full.csv"),
-        Path("fhs_full.csv"),
-        Path(r"C:\Users\sorev\Desktop\WAB 2415\data\fhs_full.csv")
-    ]
+    st.error("Dataset not found. Check that fhs_full.csv is in your GitHub repository.")
+    st.stop()
 
-    dataset_path = next((p for p in possible_paths if p.exists()), None)
+# Clean column names
+df.columns = df.columns.str.strip()
 
-    if dataset_path:
-        df = load_data(dataset_path)
-    else:
-        st.info("Please upload your fhs_full.csv file using the sidebar.")
-        st.stop()
 
 # --------------------------------------------------
 # 3. DATA PREPARATION
