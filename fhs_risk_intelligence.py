@@ -584,3 +584,26 @@ st.caption(
     "Framingham Heart Study | Cardiovascular Risk Intelligence "
     "| Exploratory analysis, not a clinical diagnostic tool."
 )
+
+# =====================================
+# DATASET CONNECTION
+# =====================================
+
+DATA_PATH = Path(__file__).parent / "fhs_full.csv"
+
+@st.cache_data
+def load_data():
+    return pd.read_csv(DATA_PATH)
+
+if not DATA_PATH.exists():
+    st.error("Dataset not found. Check your GitHub repository.")
+    st.stop()
+
+df = load_data()
+
+# Clean column names
+df.columns = df.columns.str.strip()
+
+# Dataset information
+st.success(f"Dataset successfully loaded: {len(df):,} records")
+
